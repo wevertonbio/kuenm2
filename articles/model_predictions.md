@@ -331,8 +331,7 @@ can summarize the overall consensus in two ways via
 
 For example, when `consensus_general_across = "models"`, the function
 computes the mean/median/range/stdev across replicates for each selected
-model, and then takes the mean/median/range/stdev across those model
-medians.
+model, and then takes the mean/median/range/stdev across those metrics.
 
 In theory, the choice between pooling across replicates or summarizing
 across models has less impact on central tendency metrics such as the
