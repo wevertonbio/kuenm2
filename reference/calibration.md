@@ -258,6 +258,74 @@ m <- calibration(data = sp_swd, error_considered = 10)
   |+++++++                                           | 14% ~01s          
   |++++++++++                                        | 18% ~01s          
   |++++++++++++                                      | 23% ~01s          
+  |++++++++++++++                                    | 27% ~01s          
+  |++++++++++++++++                                  | 32% ~01s          
+  |+++++++++++++++++++                               | 36% ~00s          
+  |+++++++++++++++++++++                             | 41% ~00s          
+  |+++++++++++++++++++++++                           | 45% ~00s          
+  |+++++++++++++++++++++++++                         | 50% ~00s          
+  |++++++++++++++++++++++++++++                      | 55% ~00s          
+  |++++++++++++++++++++++++++++++                    | 59% ~00s          
+  |++++++++++++++++++++++++++++++++                  | 64% ~00s          
+  |+++++++++++++++++++++++++++++++++++               | 68% ~00s          
+  |+++++++++++++++++++++++++++++++++++++             | 73% ~00s          
+  |+++++++++++++++++++++++++++++++++++++++           | 77% ~00s          
+  |+++++++++++++++++++++++++++++++++++++++++         | 82% ~00s          
+  |++++++++++++++++++++++++++++++++++++++++++++      | 86% ~00s          
+  |++++++++++++++++++++++++++++++++++++++++++++++    | 91% ~00s          
+  |++++++++++++++++++++++++++++++++++++++++++++++++  | 95% ~00s          
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=01s  
+#> 
+#> 
+#> Model selection step:
+#> Selecting best among 22 models.
+#> Calculating pROC...
+#> 
+#> Filtering 22 models.
+#> Removing 0 model(s) because they failed to fit.
+#> 3 model(s) were selected with omission rate below 10%.
+#> Selecting 1 final model(s) with delta AIC <2.
+#> Validating pROC of selected models...
+#> 
+  |                                                  | 0 % ~calculating  
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
+#> 
+#> All selected models have significant pROC values.
+m
+#> calibration_results object summary (maxnet)
+#> =============================================================
+#> Species: Myrcia hatschbachii 
+#> Number of candidate models: 22 
+#>   - Models removed because they failed to fit: 0 
+#>   - Models identified with concave curves: 0 
+#>   - Model with concave curves not removed 
+#>   - Models removed with non-significant values of pROC: 0 
+#>   - Models removed with omission error > 10%: 19 
+#>   - Models removed with delta AIC > 2: 2 
+#> Selected models: 1 
+#>   - Up to 5 printed here:
+#>   ID           Formulas Features R_multiplier pval_pROC_at_10.mean
+#> 2  2 ~bio_1 + bio_12 -1        l            1                    0
+#>   Omission_rate_at_10.mean dAIC Parameters
+#> 2                   0.0978    0          2
+
+# Prepare data for glm model
+sp_swd_glm <- prepare_data(algorithm = "glm", occ = occ_data,
+                           x = "x", y = "y",
+                           raster_variables = var,
+                           species = occ_data[1, 1],
+                           n_background = 100,
+                           features = c("l", "lq"),
+                           partition_method = "kfolds")
+m_glm <- calibration(data = sp_swd_glm, error_considered = 10)
+#> Task 1/1: fitting and evaluating models:
+#> 
+  |                                                  | 0 % ~calculating  
+  |+++                                               | 5 % ~01s          
+  |+++++                                             | 9 % ~01s          
+  |+++++++                                           | 14% ~00s          
+  |++++++++++                                        | 18% ~00s          
+  |++++++++++++                                      | 23% ~00s          
   |++++++++++++++                                    | 27% ~00s          
   |++++++++++++++++                                  | 32% ~00s          
   |+++++++++++++++++++                               | 36% ~00s          
@@ -283,80 +351,11 @@ m <- calibration(data = sp_swd, error_considered = 10)
 #> 
 #> Filtering 22 models.
 #> Removing 0 model(s) because they failed to fit.
-#> 7 model(s) were selected with omission rate below 10%.
+#> 4 model(s) were selected with omission rate below 10%.
 #> Selecting 1 final model(s) with delta AIC <2.
 #> Validating pROC of selected models...
 #> 
   |                                                  | 0 % ~calculating  
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
-#> 
-#> All selected models have significant pROC values.
-m
-#> calibration_results object summary (maxnet)
-#> =============================================================
-#> Species: Myrcia hatschbachii 
-#> Number of candidate models: 22 
-#>   - Models removed because they failed to fit: 0 
-#>   - Models identified with concave curves: 0 
-#>   - Model with concave curves not removed 
-#>   - Models removed with non-significant values of pROC: 0 
-#>   - Models removed with omission error > 10%: 15 
-#>   - Models removed with delta AIC > 2: 6 
-#> Selected models: 1 
-#>   - Up to 5 printed here:
-#>   ID                   Formulas Features R_multiplier pval_pROC_at_10.mean
-#> 8  8 ~bio_1 + bio_7 + bio_15 -1        l            1                    0
-#>   Omission_rate_at_10.mean dAIC Parameters
-#> 8                   0.0978    0          3
-
-# Prepare data for glm model
-sp_swd_glm <- prepare_data(algorithm = "glm", occ = occ_data,
-                           x = "x", y = "y",
-                           raster_variables = var,
-                           species = occ_data[1, 1],
-                           n_background = 100,
-                           features = c("l", "lq"),
-                           partition_method = "kfolds")
-m_glm <- calibration(data = sp_swd_glm, error_considered = 10)
-#> Task 1/1: fitting and evaluating models:
-#> 
-  |                                                  | 0 % ~calculating  
-  |+++                                               | 5 % ~00s          
-  |+++++                                             | 9 % ~00s          
-  |+++++++                                           | 14% ~00s          
-  |++++++++++                                        | 18% ~00s          
-  |++++++++++++                                      | 23% ~00s          
-  |++++++++++++++                                    | 27% ~00s          
-  |++++++++++++++++                                  | 32% ~00s          
-  |+++++++++++++++++++                               | 36% ~00s          
-  |+++++++++++++++++++++                             | 41% ~00s          
-  |+++++++++++++++++++++++                           | 45% ~00s          
-  |+++++++++++++++++++++++++                         | 50% ~00s          
-  |++++++++++++++++++++++++++++                      | 55% ~00s          
-  |++++++++++++++++++++++++++++++                    | 59% ~00s          
-  |++++++++++++++++++++++++++++++++                  | 64% ~00s          
-  |+++++++++++++++++++++++++++++++++++               | 68% ~00s          
-  |+++++++++++++++++++++++++++++++++++++             | 73% ~00s          
-  |+++++++++++++++++++++++++++++++++++++++           | 77% ~00s          
-  |+++++++++++++++++++++++++++++++++++++++++         | 82% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++      | 86% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++    | 91% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++  | 95% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
-#> 
-#> 
-#> Model selection step:
-#> Selecting best among 22 models.
-#> Calculating pROC...
-#> 
-#> Filtering 22 models.
-#> Removing 0 model(s) because they failed to fit.
-#> 13 model(s) were selected with omission rate below 10%.
-#> Selecting 2 final model(s) with delta AIC <2.
-#> Validating pROC of selected models...
-#> 
-  |                                                  | 0 % ~calculating  
-  |+++++++++++++++++++++++++                         | 50% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> All selected models have significant pROC values.
@@ -369,14 +368,12 @@ m_glm
 #>   - Models identified with concave curves: 1 
 #>   - Model with concave curves not removed 
 #>   - Models removed with non-significant values of pROC: 0 
-#>   - Models removed with omission error > 10%: 9 
-#>   - Models removed with delta AIC > 2: 11 
-#> Selected models: 2 
+#>   - Models removed with omission error > 10%: 18 
+#>   - Models removed with delta AIC > 2: 3 
+#> Selected models: 1 
 #>   - Up to 5 printed here:
-#>    ID                                                        Formulas Features
-#> 12 12                        ~bio_1 + bio_7 + I(bio_1^2) + I(bio_7^2)       lq
-#> 18 18 ~bio_1 + bio_7 + bio_12 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2)       lq
-#>    pval_pROC_at_10.mean Omission_rate_at_10.mean       dAIC Parameters
-#> 12                    0                   0.0962 0.02361168          4
-#> 18                    0                   0.0769 0.00000000          6
+#>    ID                                 Formulas Features pval_pROC_at_10.mean
+#> 12 12 ~bio_1 + bio_7 + I(bio_1^2) + I(bio_7^2)       lq                    0
+#>    Omission_rate_at_10.mean dAIC Parameters
+#> 12                   0.0962    0          4
 ```
