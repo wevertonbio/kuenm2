@@ -137,7 +137,7 @@ organize_future_worldclim(input_dir = in_dir, output_dir = out_dir,
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/Rtmp1HOLcn/Future_raw
+#> /tmp/Rtmp0GaQLE/Future_raw
 
 # Check files organized
 dir(out_dir, recursive = TRUE)
