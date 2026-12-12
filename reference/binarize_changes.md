@@ -104,17 +104,13 @@ organize_future_worldclim(input_dir = in_dir, output_dir = out_dir_future,
                           name_format = "bio_", static_variables = var$SoilType)
 #> 
   |                                                  | 0 % ~calculating  
-  |+++++++                                           | 12% ~00s          
   |+++++++++++++                                     | 25% ~00s          
-  |+++++++++++++++++++                               | 38% ~00s          
   |+++++++++++++++++++++++++                         | 50% ~00s          
-  |++++++++++++++++++++++++++++++++                  | 62% ~00s          
   |++++++++++++++++++++++++++++++++++++++            | 75% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++      | 88% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/Rtmp0GaQLE/Future_raw_bin
+#> /tmp/RtmpUlExiZ/Future_raw_bin
 
 # Step 3: Prepare data to run multiple projections
 ## An example with maxnet models

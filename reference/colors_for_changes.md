@@ -99,17 +99,13 @@ organize_future_worldclim(input_dir = in_dir, output_dir = out_dir_future,
                           static_variables = var$SoilType)
 #> 
   |                                                  | 0 % ~calculating  
-  |+++++++                                           | 12% ~00s          
   |+++++++++++++                                     | 25% ~00s          
-  |+++++++++++++++++++                               | 38% ~00s          
   |+++++++++++++++++++++++++                         | 50% ~00s          
-  |++++++++++++++++++++++++++++++++                  | 62% ~00s          
   |++++++++++++++++++++++++++++++++++++++            | 75% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++      | 88% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/Rtmp0GaQLE/Future_raw_color_example
+#> /tmp/RtmpUlExiZ/Future_raw_color_example
 
 # Step 3: Prepare data to run multiple projections
 ## An example with maxnet models
@@ -139,7 +135,7 @@ p <- project_selected(models = fitted_model_maxnet, projection_data = pr,
   |++++++++++++++++++++                              | 40% ~01s          
   |++++++++++++++++++++++++++++++                    | 60% ~01s          
   |++++++++++++++++++++++++++++++++++++++++          | 80% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=01s  
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=02s  
 
 # Step 5: Identify areas of change in projections
 ## Contraction, expansion and stability
