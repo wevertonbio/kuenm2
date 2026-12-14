@@ -66,6 +66,8 @@ Useful links:
 
 - <https://marlonecobos.github.io/kuenm2/>
 
+- <https://github.com/marlonecobos/kuenm2>
+
 - Report bugs at <https://github.com/marlonecobos/kuenm2/issues>
 
 ## Author
@@ -74,6 +76,9 @@ Useful links:
 ([ORCID](https://orcid.org/0000-0003-2045-4555))
 
 Authors:
+
+- Weverton C. F. Trindade <wevertonf1993@gmail.com>
+  ([ORCID](https://orcid.org/0000-0003-2045-4555))
 
 - Luis F. Arias-Giraldo <lfarias.giraldo@gmail.com>
   ([ORCID](https://orcid.org/0000-0003-4861-8064))

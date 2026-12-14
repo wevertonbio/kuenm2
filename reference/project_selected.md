@@ -84,9 +84,10 @@ project_selected(models, projection_data, out_dir, mask = NULL,
 
   (character) the format of prediction values. For `maxnet` models,
   valid options are `"raw"`, `"cumulative"`, `"logistic"`, and
-  `"cloglog"`. For `glm` models, valid options are `"response"` and
-  `"raw"`. If `NULL` (default), the function uses `"cloglog"` for
-  `maxnet` models and `"response"` for `glm` models.
+  `"cloglog"`. For `glm` models, valid options are `"cloglog"`,
+  `"response"`, `"raw"`, `"cumulative"`, and `"link"`. If `NULL`
+  (default), the function uses `"cloglog"` for both `maxnet` and `glm`
+  models.
 
 - overwrite:
 
@@ -172,7 +173,7 @@ organize_future_worldclim(input_dir = in_dir, output_dir = out_dir_future,
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/RtmpBc1vg1/Future_raw_wc
+#> /tmp/RtmpwzwqRS/Future_raw_wc
 
 # Step 3: Prepare data to run multiple projections
 ## An example with maxnet models
@@ -201,6 +202,6 @@ p <- project_selected(models = fitted_model_maxnet, projection_data = pr,
   |++++++++++                                        | 20% ~03s          
   |++++++++++++++++++++                              | 40% ~02s          
   |++++++++++++++++++++++++++++++                    | 60% ~01s          
-  |++++++++++++++++++++++++++++++++++++++++          | 80% ~01s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=03s  
+  |++++++++++++++++++++++++++++++++++++++++          | 80% ~00s          
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=02s  
 ```
