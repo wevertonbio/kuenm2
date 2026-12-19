@@ -12,6 +12,7 @@ replicates and models.
 ``` r
 project_selected(models, projection_data, out_dir, mask = NULL,
                  consensus_per_model = TRUE, consensus_general = TRUE,
+                 consensus_general_across = "replicates",
                  consensus = c("median", "range", "mean", "stdev"),
                  write_replicates = FALSE, extrapolation_type = "E",
                  var_to_restrict = NULL, type = NULL, overwrite = FALSE,
@@ -54,6 +55,12 @@ project_selected(models, projection_data, out_dir, mask = NULL,
 
   (logical) whether to calculate consensus across models when there are
   more than one selected model. Default is TRUE.
+
+- consensus_general_across:
+
+  (character) whether to compute the general consensus across all
+  replicates (`"replicates"`) or across model consensus summaries
+  (`"models"`). Default is `"replicates"`.
 
 - consensus:
 
@@ -173,7 +180,7 @@ organize_future_worldclim(input_dir = in_dir, output_dir = out_dir_future,
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/Rtmp8pX6OY/Future_raw_wc
+#> /tmp/RtmpXRcwz0/Future_raw_wc
 
 # Step 3: Prepare data to run multiple projections
 ## An example with maxnet models
@@ -199,9 +206,9 @@ p <- project_selected(models = fitted_model_maxnet, projection_data = pr,
                       out_dir = out_dir)
 #> 
   |                                                  | 0 % ~calculating  
-  |++++++++++                                        | 20% ~02s          
-  |++++++++++++++++++++                              | 40% ~01s          
+  |++++++++++                                        | 20% ~03s          
+  |++++++++++++++++++++                              | 40% ~02s          
   |++++++++++++++++++++++++++++++                    | 60% ~01s          
-  |++++++++++++++++++++++++++++++++++++++++          | 80% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=02s  
+  |++++++++++++++++++++++++++++++++++++++++          | 80% ~01s          
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=03s  
 ```
